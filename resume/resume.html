@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banavath Sujith - Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .resume-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .resume-header {
+            background: linear-gradient(to right, #4a6bff, #77e190);
+            color: #fff;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .profile-info {
+            flex: 2;
+        }
+        
+        .profile-photo {
+            flex: 1;
+            text-align: right;
+        }
+        
+        .profile-photo img {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #fff;
+            max-width: 100%;
+            display: block;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .resume-content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #4a6bff;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #4a6bff, #77e190);
+        }
+        
+        .education-item, .project-item, .cert-item {
+            margin-bottom: 20px;
+        }
+        
+        .education-item h3, .project-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .education-item p, .project-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .date {
+            font-style: italic;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .skills-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #4a6bff;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-item {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .activities-list, .cert-list {
+            list-style-type: none;
+        }
+        
+        .activities-list li, .cert-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .activities-list li::before {
+            content: '🏐';
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        
+        .cert-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        
+        .print-button {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .print-button {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .print-button button {
+            background: linear-gradient(to right, #4a6bff, #77e190);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .print-button button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                margin: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            img {
+                max-width: 100%;
+                height: auto;
+                page-break-inside: avoid;
+            }
+            
+            h1, h2, h3, h4 {
+                page-break-after: avoid;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .resume-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-photo {
+                margin-top: 20px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="resume-header">
+            <div class="profile-info">
+                <h1 class="name">BANAVATH SUJITH</h1>
+                <h2 class="title">BS in PHYSICS | 23PH10012</h2>
+                <div class="contact-info">
+                    <span>📧 banavathsujith@example.com</span>
+                    <span>📱 +91 XXXXX XXXXX</span>
+                    <span>📍 IIT Kharagpur, West Bengal, India</span>
+                    <span>🔗 <a href="https://linkedin.com/in/banavath-sujith-819a0b333" target="_blank" style="color: #fff; text-decoration: underline;">linkedin.com/in/banavath-sujith-819a0b333</a></span>
+                </div>
+            </div>
+            <div class="profile-photo">
+                <img src="../images/new-profile-photo.jpg" alt="Banavath Sujith">
+            </div>
+        </div>
+        
+        <div class="resume-content">
+            <div class="section education-section">
+                <h2 class="section-title">EDUCATION</h2>
+                <div class="education-item">
+                    <h3>IIT Kharagpur</h3>
+                    <p>BS in Physics</p>
+                    <p class="date">2023 - Present | CGPA: 6.12/10</p>
+                </div>
+                <div class="education-item">
+                    <h3>Sri Chaitanya Junior College</h3>
+                    <p>TSBIE</p>
+                    <p class="date">2021 - 2023 | Percentage: 61.3%</p>
+                </div>
+                <div class="education-item">
+                    <h3>Victory High School, Nizamabad, Telangana</h3>
+                    <p>SSC Board, Telangana</p>
+                    <p class="date">2021 | GPA: 9.8/10</p>
+                </div>
+            </div>
+            
+            <div class="section projects-section">
+                <h2 class="section-title">PROJECTS</h2>
+                <div class="project-item">
+                    <h3>Web Development</h3>
+                    <p>• Responsive Portfolio Website: Created using HTML, CSS, and JavaScript with sections like About, Projects, and Contact</p>
+                    <p>• E-commerce Website: Developed a responsive e-commerce platform with product listings, cart functionality, and checkout process</p>
+                    <p>• Weather App: Developed using OpenWeatherMap API and fetch to display real-time location-based weather data with responsive UI</p>
+                    <p>• Firebase Integration: Built a web app with user authentication and real-time database using Firebase</p>
+                    <p class="date">May '23 - Jun '24</p>
+                </div>
+                <div class="project-item">
+                    <h3>Database Projects</h3>
+                    <p>• Relational Database: Developed with HTML, PHP, MySQL, and AJAX, including advanced filtering and session handling</p>
+                    <p>• Database System: Designed using HTML and JavaScript to connect and store feedback in a MySQL database</p>
+                    <p class="date">Jul '24 - Sept '24</p>
+                </div>
+                <div class="project-item">
+                    <h3>Android Development</h3>
+                    <p>• Android Login Page: Created with email/password authentication and session management using Firebase in Android Studio</p>
+                    <p>• Voice Assistant: Developed an Android app with Speech Recognition API to trigger with actions based on voice commands</p>
+                    <p class="date">Jan '25 - Jun '25</p>
+                </div>
+            </div>
+            
+            <div class="section skills-section">
+                <h2 class="section-title">SKILLS AND EXPERTISE</h2>
+                <div class="skills-container">
+                    <div class="skills-category">
+                        <h3>Programming Languages</h3>
+                        <div class="skills-list">
+                            <div class="skill-item">C</div>
+                            <div class="skill-item">HTML</div>
+                            <div class="skill-item">CSS</div>
+                            <div class="skill-item">JavaScript</div>
+                            <div class="skill-item">Java</div>
+                            <div class="skill-item">PHP</div>
+                            <div class="skill-item">Node.js</div>
+                            <div class="skill-item">Dart</div>
+                            <div class="skill-item">Python</div>
+                            <div class="skill-item">SQL</div>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h3>Software & Platforms</h3>
+                        <div class="skills-list">
+                            <div class="skill-item">Firebase Studio</div>
+                            <div class="skill-item">Android Studio</div>
+                            <div class="skill-item">GitHub</div>
+                            <div class="skill-item">Git</div>
+                            <div class="skill-item">GitHub Pages</div>
+                            <div class="skill-item">Vercel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section certifications-section">
+                <h2 class="section-title">CERTIFICATIONS</h2>
+                <ul class="cert-list">
+                    <li>Master C++ for Competitive Coding - Maang (Instructor: Vivek Gupta), April 2025</li>
+                    <li>Master Python for Coding and Interviews - Maang (Instructor: Vivek Gupta), April 2025</li>
+                </ul>
+            </div>
+            
+            <div class="section activities-section">
+                <h2 class="section-title">EXTRA-CURRICULAR ACTIVITIES</h2>
+                <ul class="activities-list">
+                    <li>NSO Volleyball player representing the organization for the academic years 2023-24 and 2024-25 seasons</li>
+                    <li>Represented Nizamabad district Volleyball team in the 2019 Telangana State-level Volleyball competition</li>
+                    <li>Secured 1st place in the District Volleyball competition and represented the district at the state level in 2020</li>
+                    <li>Member of the school Kho-Kho team and participated in the Mandal-level Kho-Kho tournament in 2019</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="print-button">
+        <button onclick="window.print()"><i class="fas fa-print"></i> Print Resume</button>
+        <button onclick="downloadResume()"><i class="fas fa-download"></i> Download as PDF</button>
+    </div>
+    
+    <script>
+        function downloadResume() {
+            // Prepare the document for PDF generation
+            const element = document.querySelector('.resume-container');
+            
+            // Get all images in the document
+            const images = element.querySelectorAll('img');
+            
+            // Create a promise for each image to ensure it's loaded
+            const imagePromises = Array.from(images).map(img => {
+                if (img.complete) return Promise.resolve();
+                return new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve; // Continue even if image fails to load
+                });
+            });
+            
+            // Wait for all images to load before generating PDF
+            Promise.all(imagePromises).then(() => {
+                // Configure PDF options
+                const opt = {
+                    margin: [5, 0, 5, 0], // [top, right, bottom, left] margins in mm
+                    filename: 'Banavath_Sujith_Resume.pdf',
+                    image: { type: 'jpeg', quality: 1 },
+                    html2canvas: { 
+                        scale: 3, 
+                        useCORS: true,
+                        letterRendering: true,
+                        logging: false,
+                        allowTaint: true,
+                        imageTimeout: 2000
+                    },
+                    jsPDF: { 
+                        unit: 'mm', 
+                        format: 'a4', 
+                        orientation: 'portrait',
+                        compress: true,
+                        precision: 16
+                    }
+                };
+                
+                // Generate and save the PDF
+                html2pdf().set(opt).from(element).save();
+            });
+        }
+    </script>
+    
+    <script>
+        // Add any additional JavaScript functionality here
+    </script>
+</body>
+</html>
